@@ -1,0 +1,12 @@
+# Tiny folder-based config used to check scripts/train.py end-to-end.
+seed: 0
+out_dir: runs/smoke_folder
+data:
+  root: runs/_toy_data
+  tasks: [toy_a, toy_b]
+  image_size: 64
+  batch_size: 4
+  num_workers: 0
+  heldout_size: 8
+model: {spatial_backbone: resnet18, forensic_backbone: resnet18, pretrained: false, proj_hidden: 32, proj_dim: 16}
+train: {epochs: 1, memory_size: 16, memory_batch: 4, log_every: 2}

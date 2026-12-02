@@ -1,0 +1,46 @@
+# ADCD on CDDB EASY extended with diffusion-model tasks from GenImage (Objective 2).
+# Download CDDB from https://github.com/Coral79/CDDB and point data.root at it.
+seed: 0
+out_dir: runs/cddb_easy_genimage_adcd
+
+data:
+  root: /path/to/CDDB
+  # CDDB EASY tasks followed by two diffusion tasks taken from GenImage (Zhu et al., NeurIPS 2023).
+  # Re-arrange each GenImage generator as <root>/<name>/{train,val}/{0_real,1_fake}; see docs/DATA.md.
+  tasks: [gaugan, biggan, cyclegan, imle, deepfake, crn, wild, genimage_sd14, genimage_adm]
+  max_per_class: 4000    # per-class cap for every task; mainly trims the very large GenImage tasks
+  image_size: 224
+  batch_size: 32
+  num_workers: 4
+  val_split: val
+  test_split: test       # CDDB provides train / val / test splits per task
+  heldout_size: 500      # samples used for importance estimation after each task
+  augment:
+    jpeg_quality: [50, 95]
+    jpeg_p: 0.5
+    blur_p: 0.3
+    noise_p: 0.3
+    crop_scale: [0.6, 1.0]
+
+model:
+  spatial_backbone: resnet18
+  forensic_backbone: resnet18
+  pretrained: true
+  proj_hidden: 256
+  proj_dim: 128
+  streams: both          # ablation: spatial | forensic
+
+train:
+  epochs: 5
+  lr: 1.0e-4
+  weight_decay: 1.0e-2
+  beta_source: 0.3
+  lambda_replay: 1.0
+  lambda_reg: 1.0
+  lambda_decor: 0.05
+  memory_size: 1500      # total budget, same as the CDDB default
+  memory_batch: 32
+  use_replay: true
+  use_reg: true
+  use_decor: true
+  adaptive_asymmetry: true
