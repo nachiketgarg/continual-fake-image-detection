@@ -10,7 +10,7 @@ For every task t in the stream:
      of task t, insert task-t exemplars into the class-balanced reservoir, and
      evaluate on the test split of every task seen so far.
 
-Total loss (Eq. 4.6 of the thesis):
+Total loss (Eq. 3.1 of the thesis):
   L = L_bin + beta * L_src
       + lambda_r * [ L_bin(mem) + MSE(logits(mem), stored logits) ]
       + lambda_reg * sum_k alpha_k * sum_i Omega_i (theta_i - theta*_i)^2
