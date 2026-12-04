@@ -21,8 +21,6 @@ IMG_EXT = {".png", ".jpg", ".jpeg", ".bmp", ".webp"}
 
 class FolderTaskDataset(Dataset):
     def __init__(self, root: str, task_name: str, task_id: int, split: str, transform, max_per_class: int | None = None):
-        from PIL import Image  # noqa: F401  (fail early if Pillow is missing)
-
         base = Path(root) / task_name / split
         if not base.exists():
             raise FileNotFoundError(f"Missing split folder: {base}")
