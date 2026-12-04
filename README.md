@@ -108,3 +108,9 @@ The full bibliography is in the thesis.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Author
+
+**Nachiket Garg** (2022B4A71282P)
+Undergraduate Thesis (BITS F421T), BITS Pilani, Pilani Campus
+Supervisor: Dr. Jagat Sesh Challa, Department of CSIS
