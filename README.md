@@ -92,7 +92,7 @@ Each run writes `runs/<name>/results.json`, which contains the accuracy, AUC and
 | A6 | No decorrelation | `train.use_decor=false` |
 | A7 | Memory budget sweep | `train.memory_size=100\|500\|1000\|1500` |
 
-Baselines: fine-tuning, joint training, EWC, LwF/KD, iCaRL, LUCIR-MT and DyTox (using the CDDB code), and single-stream DER++. Hyperparameters are chosen using only the first two tasks of the stream. Generators that never appear in the stream are evaluated zero-shot and reported separately. See Chapter 5 of the thesis for the full protocol.
+Baselines: fine-tuning, joint training, EWC, LwF/KD, iCaRL, LUCIR-MT and DyTox (using the CDDB code), and single-stream DER++. Hyperparameters are chosen using only the first two tasks of the stream. Generators that never appear in the stream are evaluated zero-shot and reported separately. See Section 3.7 of the thesis for the full protocol.
 
 ## References
 
